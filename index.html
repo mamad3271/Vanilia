@@ -1,0 +1,2770 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>Vanilia Cookie — Luxury Experience</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#050505;
+  --bg2:#0a0908;
+  --gold:#d8b36a;
+  --gold2:#f4d99a;
+  --cream:#fff5df;
+  --muted:#aaa298;
+  --line:rgba(216,179,106,.20);
+  --glass:rgba(255,255,255,.045);
+  --shadow:0 30px 100px rgba(0,0,0,.65);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  background:var(--bg);
+}
+
+body{
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(216,179,106,.08),transparent 30%),
+    radial-gradient(circle at 85% 70%,rgba(216,179,106,.055),transparent 32%),
+    var(--bg);
+  color:#fff;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:9998;
+  opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    linear-gradient(90deg,transparent 49.95%,rgba(216,179,106,.025) 50%,transparent 50.05%);
+}
+
+/* CURSOR */
+
+.cursor-dot,
+.cursor-ring{
+  position:fixed;
+  left:0;
+  top:0;
+  pointer-events:none;
+  z-index:10000;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+}
+
+.cursor-dot{
+  width:6px;
+  height:6px;
+  background:var(--gold2);
+  box-shadow:0 0 15px var(--gold);
+}
+
+.cursor-ring{
+  width:34px;
+  height:34px;
+  border:1px solid rgba(244,217,154,.65);
+  transition:
+    width .35s var(--ease),
+    height .35s var(--ease),
+    background .35s,
+    border-color .35s;
+}
+
+.cursor-ring.hover{
+  width:62px;
+  height:62px;
+  background:rgba(216,179,106,.08);
+  border-color:var(--gold);
+}
+
+/* LOADER */
+
+.loader{
+  position:fixed;
+  inset:0;
+  z-index:10001;
+  background:#050505;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:opacity 1s var(--ease),visibility 1s;
+}
+
+.loader.done{
+  opacity:0;
+  visibility:hidden;
+}
+
+.loader-inner{text-align:center}
+
+.loader-logo{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(52px,9vw,110px);
+  letter-spacing:8px;
+  color:var(--gold2);
+  animation:loaderPulse 1.8s ease-in-out infinite;
+}
+
+.loader-line{
+  width:160px;
+  height:1px;
+  margin:20px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  animation:loaderLine 1.8s ease infinite;
+}
+
+.loader-small{
+  color:#766f66;
+  font-size:10px;
+  letter-spacing:5px;
+}
+
+@keyframes loaderPulse{
+  50%{opacity:.45;transform:scale(.98)}
+}
+@keyframes loaderLine{
+  50%{transform:scaleX(.3);opacity:.4}
+}
+
+/* LIGHT */
+
+.mouse-light{
+  position:fixed;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:0;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(216,179,106,.10),transparent 65%);
+  mix-blend-mode:screen;
+}
+
+/* TOP BAR */
+
+.language-bar{
+  height:42px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  background:#030303;
+  border-bottom:1px solid rgba(216,179,106,.08);
+  position:relative;
+  z-index:1002;
+}
+
+.language-title{
+  color:#6e675f;
+  font-size:10px;
+}
+
+.language-btn{
+  border:1px solid rgba(216,179,106,.15);
+  background:transparent;
+  color:#777;
+  padding:5px 13px;
+  border-radius:30px;
+  font:inherit;
+  font-size:10px;
+  cursor:none;
+  transition:.35s;
+}
+
+.language-btn.active,
+.language-btn:hover{
+  color:#080706;
+  background:var(--gold);
+  border-color:var(--gold);
+}
+
+/* HEADER */
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  height:84px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  background:rgba(5,5,5,.68);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(216,179,106,.10);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  color:#fff;
+  font-family:"Cormorant Garamond",serif;
+  font-size:27px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.logo-icon{
+  width:42px;
+  height:42px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:linear-gradient(145deg,#17130d,#090806);
+  box-shadow:0 0 30px rgba(216,179,106,.10);
+}
+
+.logo .blue{
+  color:var(--gold);
+}
+
+.nav{
+  display:flex;
+  gap:36px;
+}
+
+.nav a{
+  position:relative;
+  color:#9f978d;
+  text-decoration:none;
+  font-size:12px;
+  transition:.35s;
+}
+
+.nav a::after{
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:-9px;
+  width:0;
+  height:1px;
+  background:var(--gold);
+  box-shadow:0 0 12px var(--gold);
+  transition:.5s var(--ease);
+}
+
+.nav a:hover{
+  color:var(--gold2);
+}
+
+.nav a:hover::after{width:100%}
+
+.actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.action-btn,
+.menu-btn{
+  width:40px;
+  height:40px;
+  border:1px solid rgba(216,179,106,.15);
+  border-radius:50%;
+  background:rgba(255,255,255,.025);
+  color:#ddd;
+  cursor:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:.4s var(--ease);
+}
+
+.action-btn:hover,
+.menu-btn:hover{
+  color:#080706;
+  background:var(--gold);
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(216,179,106,.2);
+}
+
+.cart{position:relative}
+
+.cart-count{
+  position:absolute;
+  top:-5px;
+  right:-5px;
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  background:var(--gold);
+  color:#050505;
+  font-size:9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+}
+
+.header-btn{
+  margin-right:7px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold2);
+  padding:10px 18px;
+  border-radius:30px;
+  font:inherit;
+  font-size:11px;
+  cursor:none;
+  transition:.4s;
+}
+
+.header-btn:hover{
+  background:var(--gold);
+  color:#080706;
+  box-shadow:0 0 30px rgba(216,179,106,.25);
+}
+
+.menu-btn{display:none}
+
+/* HERO */
+
+.hero{
+  min-height:calc(100vh - 126px);
+  padding:90px 7%;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  border-radius:50%;
+  right:-250px;
+  top:-200px;
+  background:radial-gradient(circle,rgba(216,179,106,.12),transparent 65%);
+  filter:blur(20px);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  opacity:0;
+  transform:translateY(50px);
+  animation:heroIn 1.4s .35s var(--ease) forwards;
+}
+
+@keyframes heroIn{
+  to{opacity:1;transform:none}
+}
+
+.hero-label{
+  display:inline-flex;
+  padding:9px 17px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  color:var(--gold);
+  background:rgba(216,179,106,.035);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.hero h1{
+  margin:25px 0;
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(58px,7vw,105px);
+  line-height:.92;
+  font-weight:500;
+  letter-spacing:-3px;
+}
+
+.hero h1 span{
+  display:inline-block;
+}
+
+.hero h1 span:last-child{
+  color:var(--gold2);
+  text-shadow:0 0 50px rgba(216,179,106,.18);
+}
+
+.hero p{
+  max-width:570px;
+  color:#898179;
+  line-height:2.2;
+  font-size:13px;
+  margin-bottom:35px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+}
+
+.primary-btn,
+.secondary-btn{
+  position:relative;
+  overflow:hidden;
+  padding:14px 25px;
+  border-radius:40px;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:600;
+  transition:.45s var(--ease);
+}
+
+.primary-btn{
+  color:#080706;
+  background:linear-gradient(110deg,var(--gold),var(--gold2),var(--gold));
+  background-size:200%;
+  box-shadow:0 15px 45px rgba(216,179,106,.18);
+}
+
+.primary-btn:hover{
+  background-position:100%;
+  transform:translateY(-5px);
+  box-shadow:0 20px 55px rgba(216,179,106,.28);
+}
+
+.secondary-btn{
+  color:var(--gold2);
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.02);
+}
+
+.secondary-btn:hover{
+  background:rgba(216,179,106,.08);
+  transform:translateY(-5px);
+}
+
+/* HERO ART */
+
+.hero-art{
+  min-height:500px;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  perspective:1000px;
+}
+
+.hero-art::before{
+  content:"";
+  position:absolute;
+  width:420px;
+  height:420px;
+  border:1px solid rgba(216,179,106,.15);
+  border-radius:50%;
+  animation:spin 24s linear infinite;
+}
+
+.hero-art::after{
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  border:1px dashed rgba(216,179,106,.12);
+  border-radius:50%;
+  animation:spinReverse 18s linear infinite;
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinReverse{to{transform:rotate(-360deg)}}
+
+.cookie-glow{
+  position:absolute;
+  width:380px;
+  height:380px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(216,179,106,.20),transparent 67%);
+  filter:blur(25px);
+}
+
+.cookie-stack{
+  position:relative;
+  z-index:3;
+  font-size:clamp(150px,19vw,250px);
+  filter:
+    drop-shadow(0 35px 25px rgba(0,0,0,.7))
+    drop-shadow(0 0 30px rgba(216,179,106,.18));
+  animation:cookieFloat 5s ease-in-out infinite;
+  transform-style:preserve-3d;
+}
+
+@keyframes cookieFloat{
+  0%,100%{transform:translateY(0) rotate(-5deg)}
+  50%{transform:translateY(-24px) rotate(5deg)}
+}
+
+.scroll-indicator{
+  position:absolute;
+  bottom:28px;
+  left:7%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#6c665e;
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+.scroll-line{
+  width:60px;
+  height:1px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+}
+
+/* SECTIONS */
+
+.products,
+.features{
+  position:relative;
+  padding:130px 7%;
+}
+
+.products{
+  background:linear-gradient(180deg,#070706,#050505);
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:65px;
+}
+
+.section-title span{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:4px;
+}
+
+.section-title h2{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(45px,5vw,70px);
+  font-weight:500;
+  margin:10px 0;
+}
+
+.section-title p{
+  color:#777068;
+  font-size:12px;
+}
+
+/* CARDS */
+
+.product-grid{
+  max-width:1350px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+
+.product-card{
+  position:relative;
+  overflow:hidden;
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  border:1px solid rgba(216,179,106,.11);
+  transition:
+    transform .6s var(--ease),
+    border-color .5s,
+    box-shadow .6s;
+  transform-style:preserve-3d;
+}
+
+.product-card::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.10),transparent 70%);
+  transform:translateX(-120%);
+  transition:1s var(--ease);
+  pointer-events:none;
+  z-index:4;
+}
+
+.product-card:hover::before{
+  transform:translateX(120%);
+}
+
+.product-card:hover{
+  transform:translateY(-14px);
+  border-color:rgba(216,179,106,.42);
+  box-shadow:0 35px 90px rgba(0,0,0,.65),0 0 35px rgba(216,179,106,.07);
+}
+
+.product-image{
+  height:290px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.product-image::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.20),transparent 35%);
+}
+
+.product-image span{
+  position:relative;
+  z-index:2;
+  font-size:150px;
+  transition:.8s var(--ease);
+  filter:drop-shadow(0 25px 25px rgba(0,0,0,.55));
+}
+
+.product-card:hover .product-image span{
+  transform:scale(1.18) rotate(8deg) translateY(-7px);
+}
+
+.vanilla{
+  background:radial-gradient(circle at 50% 40%,#cda96b,#79562f 50%,#1a120b);
+}
+
+.chocolate{
+  background:radial-gradient(circle at 50% 40%,#9b6646,#452719 50%,#100907);
+}
+
+.strawberry{
+  background:radial-gradient(circle at 50% 40%,#d88d95,#71343d 50%,#16090b);
+}
+
+.pistachio{
+  background:radial-gradient(circle at 50% 40%,#b4c982,#586c38 50%,#11170d);
+}
+
+.badge{
+  position:absolute;
+  z-index:5;
+  top:16px;
+  right:16px;
+  padding:7px 12px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:30px;
+  background:rgba(0,0,0,.25);
+  backdrop-filter:blur(10px);
+  color:#fff;
+  font-size:9px;
+}
+
+.hot{color:#ffc1c8}
+.new{color:#d5f0ad}
+
+.product-info{
+  padding:23px;
+}
+
+.product-info h3{
+  font-family:"Cormorant Garamond",serif;
+  font-size:25px;
+  font-weight:600;
+  margin-bottom:8px;
+}
+
+.product-info p{
+  color:#777069;
+  font-size:11px;
+  line-height:2;
+  min-height:45px;
+}
+
+.product-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:20px;
+}
+
+.product-bottom strong{
+  color:var(--gold2);
+  font-size:12px;
+}
+
+.add-cart{
+  border:1px solid var(--line);
+  padding:9px 13px;
+  border-radius:30px;
+  background:transparent;
+  color:var(--gold2);
+  font:inherit;
+  font-size:10px;
+  cursor:none;
+  transition:.4s;
+}
+
+.add-cart:hover{
+  color:#080706;
+  background:var(--gold);
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+
+/* FEATURES */
+
+.feature-grid{
+  max-width:1150px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+
+.feature{
+  padding:35px 20px;
+  text-align:center;
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(216,179,106,.09);
+  border-radius:20px;
+  transition:.6s var(--ease);
+}
+
+.feature:hover{
+  transform:translateY(-10px);
+  border-color:rgba(216,179,106,.32);
+  background:rgba(216,179,106,.035);
+}
+
+.feature-icon{
+  font-size:35px;
+  display:block;
+  margin-bottom:18px;
+  filter:grayscale(.25);
+}
+
+.feature h3{
+  font-family:"Cormorant Garamond",serif;
+  font-size:24px;
+  font-weight:600;
+}
+
+.feature p{
+  color:#706a63;
+  font-size:11px;
+  line-height:2;
+  margin-top:10px;
+}
+
+/* CTA */
+
+.cta{
+  position:relative;
+  overflow:hidden;
+  margin:70px 7%;
+  padding:100px 30px;
+  text-align:center;
+  border:1px solid rgba(216,179,106,.25);
+  border-radius:35px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(244,217,154,.14),transparent 45%),
+    linear-gradient(135deg,#17130d,#090806);
+  box-shadow:var(--shadow);
+}
+
+.cta::before{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  border-radius:50%;
+  border:1px solid rgba(216,179,106,.06);
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+.cta h2{
+  position:relative;
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(40px,5vw,65px);
+  font-weight:500;
+  margin-bottom:15px;
+}
+
+.cta p{
+  position:relative;
+  color:#847b70;
+  font-size:12px;
+  margin-bottom:30px;
+}
+
+.cta button{
+  position:relative;
+  border:0;
+  padding:14px 28px;
+  border-radius:40px;
+  background:var(--gold);
+  color:#080706;
+  font:inherit;
+  font-weight:700;
+  cursor:none;
+  transition:.4s var(--ease);
+}
+
+.cta button:hover{
+  transform:translateY(-5px) scale(1.04);
+  box-shadow:0 20px 50px rgba(216,179,106,.25);
+}
+
+/* FOOTER */
+
+footer{
+  padding:60px 7%;
+  text-align:center;
+  background:#030303;
+  color:#625d56;
+  border-top:1px solid rgba(216,179,106,.08);
+  font-size:11px;
+}
+
+/* FLOATING LINKS */
+
+.bale-channel-bar,
+.support-bar{
+  position:fixed;
+  left:18px;
+  z-index:2400;
+  min-height:39px;
+  padding:5px 10px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  text-decoration:none;
+  color:#eee;
+  font-size:10px;
+  font-weight:600;
+  border:1px solid rgba(216,179,106,.25);
+  border-radius:13px;
+  background:rgba(10,9,7,.88);
+  backdrop-filter:blur(20px);
+  box-shadow:0 10px 35px rgba(0,0,0,.45);
+  transition:.45s var(--ease);
+}
+
+.bale-channel-bar{bottom:15px}
+.support-bar{bottom:62px}
+
+.bale-channel-bar:hover,
+.support-bar:hover{
+  transform:translateY(-4px);
+  border-color:var(--gold);
+  box-shadow:0 15px 40px rgba(0,0,0,.55),0 0 25px rgba(216,179,106,.10);
+}
+
+.bale-icon,
+.support-icon{
+  width:25px;
+  height:25px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  background:linear-gradient(135deg,#9b793d,var(--gold2));
+  color:#080706;
+}
+
+.bale-arrow,
+.support-arrow{
+  color:var(--gold);
+}
+
+/* CART */
+
+.cart-overlay,
+.search-box,
+.admin-login-overlay,
+.admin-panel-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.78);
+  backdrop-filter:blur(14px);
+  z-index:3000;
+  opacity:0;
+  visibility:hidden;
+  transition:.4s;
+}
+
+.cart-overlay.active,
+.search-box.active,
+.admin-login-overlay.active,
+.admin-panel-overlay.active{
+  opacity:1;
+  visibility:visible;
+}
+
+.cart-panel{
+  position:absolute;
+  top:0;
+  left:0;
+  width:min(430px,100%);
+  height:100%;
+  padding:25px;
+  background:#090806;
+  border-right:1px solid rgba(216,179,106,.2);
+  transform:translateX(-100%);
+  transition:.6s var(--ease);
+  display:flex;
+  flex-direction:column;
+}
+
+.cart-overlay.active .cart-panel{
+  transform:none;
+}
+
+.cart-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:20px;
+  border-bottom:1px solid rgba(216,179,106,.1);
+}
+
+.cart-header h2{
+  font-family:"Cormorant Garamond",serif;
+  font-size:28px;
+}
+
+.close-cart,
+.admin-close{
+  width:38px;
+  height:38px;
+  border:1px solid rgba(216,179,106,.12);
+  border-radius:50%;
+  background:#13100c;
+  color:#fff;
+  cursor:none;
+  font-size:20px;
+}
+
+.cart-items{
+  flex:1;
+  overflow-y:auto;
+  padding:20px 0;
+}
+
+.empty-cart{
+  text-align:center;
+  color:#6f685f;
+  padding:70px 10px;
+}
+
+.cart-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:#0d0b08;
+  border:1px solid rgba(216,179,106,.1);
+  border-radius:15px;
+  padding:12px;
+  margin-bottom:12px;
+}
+
+.cart-item-icon{
+  width:55px;
+  height:55px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:#18130c;
+  font-size:30px;
+}
+
+.cart-item-info{flex:1}
+.cart-item-info h4{font-size:13px;margin-bottom:5px}
+.cart-item-info span{color:var(--gold);font-size:11px}
+
+.remove-item{
+  background:#211010;
+  color:#d88a8a;
+  border:0;
+  width:30px;
+  height:30px;
+  border-radius:8px;
+  cursor:none;
+}
+
+.cart-footer{
+  border-top:1px solid rgba(216,179,106,.1);
+  padding-top:20px;
+}
+
+.cart-total{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+.cart-total strong{color:var(--gold2)}
+
+.checkout-btn{
+  width:100%;
+  border:0;
+  padding:15px;
+  border-radius:30px;
+  color:#080706;
+  background:linear-gradient(110deg,var(--gold),var(--gold2));
+  font:inherit;
+  font-weight:700;
+  cursor:none;
+  transition:.4s;
+}
+
+.checkout-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 15px 35px rgba(216,179,106,.2);
+}
+
+/* SEARCH */
+
+.search-box{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding-top:140px;
+  z-index:4000;
+}
+
+.search-content{
+  width:min(600px,90%);
+  padding:28px;
+  border:1px solid rgba(216,179,106,.2);
+  border-radius:22px;
+  background:#0b0907;
+  box-shadow:var(--shadow);
+  transform:translateY(-30px);
+  transition:.5s var(--ease);
+}
+
+.search-box.active .search-content{
+  transform:none;
+}
+
+.search-content input{
+  width:100%;
+  padding:16px;
+  border:1px solid rgba(216,179,106,.15);
+  border-radius:13px;
+  outline:none;
+  background:#11100d;
+  color:#fff;
+  font:inherit;
+}
+
+.search-content input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 25px rgba(216,179,106,.08);
+}
+
+.search-close{
+  width:100%;
+  margin-top:12px;
+  padding:12px;
+  border:1px solid rgba(216,179,106,.1);
+  border-radius:12px;
+  background:#15120e;
+  color:#aaa;
+  font:inherit;
+  cursor:none;
+}
+
+/* TOAST */
+
+.toast{
+  position:fixed;
+  right:25px;
+  bottom:25px;
+  z-index:5000;
+  padding:14px 20px;
+  border:1px solid rgba(216,179,106,.25);
+  border-radius:14px;
+  background:#0b0907;
+  color:#eee;
+  box-shadow:var(--shadow);
+  transform:translateY(100px);
+  opacity:0;
+  transition:.5s var(--ease);
+  font-size:11px;
+}
+
+.toast.show{
+  transform:none;
+  opacity:1;
+}
+
+/* ADMIN */
+
+.admin-login-overlay,
+.admin-panel-overlay{
+  z-index:7000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.admin-login,
+.admin-panel{
+  background:linear-gradient(145deg,#100e0a,#080706);
+  border:1px solid rgba(216,179,106,.22);
+  box-shadow:var(--shadow);
+}
+
+.admin-login{
+  width:min(400px,100%);
+  border-radius:25px;
+  padding:30px;
+  text-align:center;
+}
+
+.admin-login-icon{
+  width:70px;
+  height:70px;
+  margin:auto auto 18px;
+  border-radius:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#876b3d,var(--gold2));
+  color:#090806;
+  font-size:30px;
+}
+
+.admin-login h2{
+  font-family:"Cormorant Garamond",serif;
+  font-size:30px;
+}
+
+.admin-login p{
+  color:#706a61;
+  font-size:11px;
+  margin:5px 0 25px;
+}
+
+.admin-input{
+  width:100%;
+  padding:14px;
+  margin-bottom:12px;
+  border:1px solid rgba(216,179,106,.12);
+  border-radius:13px;
+  background:#11100d;
+  color:#fff;
+  outline:none;
+  font:inherit;
+  font-size:12px;
+}
+
+.admin-input:focus{
+  border-color:var(--gold);
+}
+
+.admin-login-btn,
+.admin-save-btn{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:13px;
+  background:linear-gradient(110deg,var(--gold),var(--gold2));
+  color:#080706;
+  font:inherit;
+  font-weight:700;
+  cursor:none;
+}
+
+.admin-cancel{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:12px;
+  background:#13110e;
+  color:#888;
+  font:inherit;
+  cursor:none;
+}
+
+.admin-panel{
+  width:min(950px,100%);
+  max-height:90vh;
+  overflow-y:auto;
+  border-radius:28px;
+  padding:25px;
+}
+
+.admin-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:20px;
+  border-bottom:1px solid rgba(216,179,106,.1);
+  margin-bottom:20px;
+}
+
+.admin-title{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.admin-title-icon{
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:14px;
+  background:linear-gradient(135deg,#876b3d,var(--gold2));
+  color:#080706;
+}
+
+.admin-title h2{
+  font-family:"Cormorant Garamond",serif;
+  font-size:27px;
+}
+
+.admin-title p{
+  color:#665f57;
+  font-size:10px;
+}
+
+.admin-section{
+  padding:20px;
+  margin-bottom:18px;
+  border:1px solid rgba(216,179,106,.09);
+  border-radius:20px;
+  background:rgba(255,255,255,.02);
+}
+
+.admin-section h3{
+  font-size:14px;
+  margin-bottom:18px;
+}
+
+.admin-products{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.admin-product{
+  padding:15px;
+  border:1px solid rgba(216,179,106,.08);
+  border-radius:16px;
+  background:#0b0907;
+}
+
+.admin-product-top{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:15px;
+}
+
+.admin-product-icon{
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:#17120d;
+  font-size:27px;
+}
+
+.admin-product-name{
+  font-size:13px;
+  font-weight:bold;
+}
+
+.admin-product-price{
+  color:#70685f;
+  font-size:10px;
+  margin-top:4px;
+}
+
+.price-input-wrap{position:relative}
+.price-input-wrap span{
+  position:absolute;
+  left:13px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#686056;
+  font-size:10px;
+  pointer-events:none;
+}
+
+.admin-price{
+  padding-left:60px;
+  margin:0;
+}
+
+.admin-settings-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.admin-label{
+  display:block;
+  color:#81796f;
+  font-size:10px;
+  margin-bottom:7px;
+}
+
+.admin-switch-row{
+  margin-top:15px;
+  padding:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border:1px solid rgba(216,179,106,.08);
+  border-radius:13px;
+  background:#0b0907;
+}
+
+.switch{
+  position:relative;
+  width:48px;
+  height:26px;
+}
+
+.switch input{
+  opacity:0;
+  width:0;
+  height:0;
+}
+
+.slider{
+  position:absolute;
+  inset:0;
+  background:#29231b;
+  border-radius:30px;
+  cursor:none;
+}
+
+.slider::before{
+  content:"";
+  position:absolute;
+  width:20px;
+  height:20px;
+  top:3px;
+  left:3px;
+  border-radius:50%;
+  background:#80786d;
+  transition:.3s;
+}
+
+.switch input:checked+.slider{
+  background:var(--gold);
+}
+
+.switch input:checked+.slider::before{
+  transform:translateX(22px);
+  background:#080706;
+}
+
+.admin-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.admin-reset-btn{
+  border:1px solid rgba(200,80,80,.2);
+  border-radius:13px;
+  background:#1c0d0d;
+  color:#c77d7d;
+  font:inherit;
+  cursor:none;
+}
+
+.admin-hint{
+  color:#605a53;
+  font-size:10px;
+  line-height:1.8;
+}
+
+.government-box{
+  display:none;
+  margin-top:15px;
+  padding:15px;
+  border-radius:14px;
+  background:rgba(216,179,106,.04);
+  border:1px solid rgba(216,179,106,.12);
+}
+
+.government-box.active{display:block}
+
+.government-box strong{
+  display:block;
+  color:var(--gold);
+  font-size:11px;
+  margin-bottom:8px;
+}
+
+.government-box span{
+  color:#aaa;
+  font-size:11px;
+}
+
+.admin-open-btn{
+  position:fixed;
+  bottom:100px;
+  right:20px;
+  z-index:2300;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(216,179,106,.15);
+  border-radius:50%;
+  background:#0c0a08;
+  color:#645e56;
+  cursor:none;
+  opacity:.15;
+  transition:.4s;
+}
+
+.admin-open-btn:hover{
+  opacity:1;
+  color:var(--gold);
+  border-color:var(--gold);
+}
+
+/* SCROLL REVEAL */
+
+.reveal{
+  opacity:0;
+  transform:translateY(55px);
+  transition:opacity 1s var(--ease),transform 1s var(--ease);
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px){
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .hero{grid-template-columns:1fr;text-align:center}
+  .hero p{margin-left:auto;margin-right:auto}
+  .hero-buttons{justify-content:center}
+  .hero-art{margin-top:40px}
+  .scroll-indicator{display:none}
+}
+
+@media(max-width:850px){
+  .nav{
+    position:absolute;
+    top:84px;
+    right:0;
+    width:100%;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    padding:25px;
+    background:rgba(8,7,6,.97);
+    border-bottom:1px solid rgba(216,179,106,.12);
+  }
+
+  .nav.active{display:flex}
+  .header-btn{display:none}
+  .menu-btn{display:flex}
+}
+
+@media(max-width:600px){
+  body{cursor:auto}
+  .cursor-dot,.cursor-ring,.mouse-light{display:none}
+
+  .header{padding:0 15px}
+  .logo{font-size:20px}
+  .logo-icon{width:37px;height:37px}
+
+  .hero{padding:70px 5%;min-height:auto}
+  .hero h1{font-size:clamp(52px,16vw,75px)}
+  .hero-art{min-height:390px}
+  .hero-art::before{width:300px;height:300px}
+  .hero-art::after{width:220px;height:220px}
+  .cookie-stack{font-size:155px}
+
+  .products,.features{padding:90px 5%}
+  .product-grid,.feature-grid{grid-template-columns:1fr}
+
+  .section-title h2{font-size:48px}
+
+  .cta{
+    margin:45px 5%;
+    padding:75px 20px;
+  }
+
+  .cta h2{font-size:42px}
+
+  .product-bottom{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .add-cart{width:100%}
+
+  .admin-products,
+  .admin-settings-grid,
+  .admin-actions{
+    grid-template-columns:1fr;
+  }
+
+  .admin-panel{
+    padding:18px;
+    border-radius:20px;
+  }
+
+  .bale-channel-bar,
+  .support-bar{
+    left:9px;
+    font-size:9px;
+  }
+
+  .toast{
+    right:12px;
+    bottom:12px;
+    left:12px;
+    text-align:center;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">VANILIA</div>
+    <div class="loader-line"></div>
+    <div class="loader-small">LUXURY COOKIE EXPERIENCE</div>
+  </div>
+</div>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="mouse-light" id="mouseLight"></div>
+
+<div class="language-bar">
+  <span class="language-title" data-fa="زبان سایت:" data-en="Website Language:">زبان سایت:</span>
+  <button class="language-btn active" id="faBtn" onclick="changeLanguage('fa')">فارسی</button>
+  <button class="language-btn" id="enBtn" onclick="changeLanguage('en')">English</button>
+</div>
+
+<header class="header">
+  <a href="#home" class="logo">
+    <div class="logo-icon">🍪</div>
+    <span data-fa="وانیلیا" data-en="Vanilia">وانیلیا</span>
+    <span class="blue" data-fa="کوکی" data-en="Cookie">کوکی</span>
+  </a>
+
+  <nav class="nav" id="nav">
+    <a href="#home" data-fa="خانه" data-en="Home">خانه</a>
+    <a href="#cookies" data-fa="کوکی‌ها" data-en="Cookies">کوکی‌ها</a>
+    <a href="#about" data-fa="درباره ما" data-en="About">درباره ما</a>
+    <a href="#contact" data-fa="تماس با ما" data-en="Contact">تماس با ما</a>
+  </nav>
+
+  <div class="actions">
+    <button class="action-btn magnetic" onclick="openSearch()">⌕</button>
+
+    <button class="action-btn cart magnetic" onclick="openCart()">
+      🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <button class="header-btn magnetic" onclick="scrollToProducts()" data-fa="خرید کوکی" data-en="Shop Cookies">
+      خرید کوکی
+    </button>
+
+    <button class="menu-btn magnetic" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+    <span class="hero-label"
+      data-fa="✦ کوکی‌های دست‌ساز ویژه"
+      data-en="✦ PREMIUM HANDMADE COOKIES">
+      ✦ کوکی‌های دست‌ساز ویژه
+    </span>
+
+    <h1>
+      <span data-fa="لحظه‌های شیرین" data-en="Sweet Moments">لحظه‌های شیرین</span>
+      <br>
+      <span data-fa="با کوکی‌های وانیلیا" data-en="With Vanilia Cookies">با کوکی‌های وانیلیا</span>
+    </h1>
+
+    <p
+      data-fa="کوکی‌های تازه، خوشمزه و دست‌ساز با بهترین مواد اولیه برای شیرین‌تر کردن لحظه‌های شما."
+      data-en="Fresh, delicious handmade cookies made with premium ingredients to sweeten your moments.">
+      کوکی‌های تازه، خوشمزه و دست‌ساز با بهترین مواد اولیه برای شیرین‌تر کردن لحظه‌های شما.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#cookies" class="primary-btn magnetic"
+        data-fa="مشاهده کوکی‌ها ←"
+        data-en="Shop Cookies →">
+        مشاهده کوکی‌ها ←
+      </a>
+
+      <a href="#about" class="secondary-btn magnetic"
+        data-fa="بیشتر بدانید"
+        data-en="Learn More">
+        بیشتر بدانید
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-art" id="heroArt">
+    <div class="cookie-glow"></div>
+    <div class="cookie-stack" id="cookieStack">🍪</div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <span class="scroll-line"></span>
+  </div>
+</section>
+
+<section class="products" id="cookies">
+
+  <div class="section-title reveal">
+    <span data-fa="محصولات ما" data-en="OUR COLLECTION">محصولات ما</span>
+    <h2 data-fa="کوکی‌های خوشمزه" data-en="Delicious Cookies">کوکی‌های خوشمزه</h2>
+    <p data-fa="کوکی مورد علاقه‌ات را انتخاب کن." data-en="Choose your favorite cookie.">
+      کوکی مورد علاقه‌ات را انتخاب کن.
+    </p>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card reveal" data-product="vanilla">
+      <div class="product-image vanilla">
+        <span>🍪</span>
+        <div class="badge" data-fa="محبوب" data-en="Popular">محبوب</div>
+      </div>
+
+      <div class="product-info">
+        <h3 data-fa="کوکی وانیلی" data-en="Vanilla Cookie">کوکی وانیلی</h3>
+        <p data-fa="کوکی وانیلی نرم و خوش‌عطر با طعم فوق‌العاده."
+           data-en="Soft and delicious vanilla cookies with an amazing flavor.">
+          کوکی وانیلی نرم و خوش‌عطر با طعم فوق‌العاده.
+        </p>
+
+        <div class="product-bottom">
+          <strong id="price-vanilla">۲۹۰,۰۰۰ تومان</strong>
+          <button class="add-cart magnetic"
+            onclick="addToCart('کوکی وانیلی','Vanilla Cookie',getPrice('vanilla'),'🍪')"
+            data-fa="🛒 افزودن"
+            data-en="🛒 Add">
+            🛒 افزودن
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card reveal" data-product="chocolate">
+      <div class="product-image chocolate">
+        <span>🍪</span>
+        <div class="badge hot" data-fa="پرفروش" data-en="Best Seller">پرفروش</div>
+      </div>
+
+      <div class="product-info">
+        <h3 data-fa="کوکی شکلاتی" data-en="Chocolate Cookie">کوکی شکلاتی</h3>
+        <p data-fa="کوکی شکلاتی نرم با تکه‌های شکلات واقعی و خوشمزه."
+           data-en="Soft chocolate cookies with delicious real chocolate chips.">
+          کوکی شکلاتی نرم با تکه‌های شکلات واقعی و خوشمزه.
+        </p>
+
+        <div class="product-bottom">
+          <strong id="price-chocolate">۳۲۰,۰۰۰ تومان</strong>
+          <button class="add-cart magnetic"
+            onclick="addToCart('کوکی شکلاتی','Chocolate Cookie',getPrice('chocolate'),'🍪')"
+            data-fa="🛒 افزودن"
+            data-en="🛒 Add">
+            🛒 افزودن
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card reveal" data-product="caramel">
+      <div class="product-image strawberry">
+        <span>🍪</span>
+        <div class="badge" data-fa="ویژه" data-en="Special">ویژه</div>
+      </div>
+
+      <div class="product-info">
+        <h3 data-fa="کوکی کاراملی" data-en="Caramel Cookie">کوکی کاراملی</h3>
+        <p data-fa="کوکی کاراملی با مغز نرم کارامل و طعم شیرین و خاص."
+           data-en="Caramel cookies with a soft caramel center and a delicious sweet flavor.">
+          کوکی کاراملی با مغز نرم کارامل و طعم شیرین و خاص.
+        </p>
+
+        <div class="product-bottom">
+          <strong id="price-caramel">۳۵۰,۰۰۰ تومان</strong>
+          <button class="add-cart magnetic"
+            onclick="addToCart('کوکی کاراملی','Caramel Cookie',getPrice('caramel'),'🍪')"
+            data-fa="🛒 افزودن"
+            data-en="🛒 Add">
+            🛒 افزودن
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card reveal" data-product="pistachio">
+      <div class="product-image pistachio">
+        <span>🍪</span>
+        <div class="badge new" data-fa="جدید" data-en="New">جدید</div>
+      </div>
+
+      <div class="product-info">
+        <h3 data-fa="کوکی پسته‌ای" data-en="Pistachio Cookie">کوکی پسته‌ای</h3>
+        <p data-fa="کوکی پسته‌ای ترد و تازه با مغز پسته فراوان."
+           data-en="Fresh crunchy pistachio cookies packed with delicious pistachios.">
+          کوکی پسته‌ای ترد و تازه با مغز پسته فراوان.
+        </p>
+
+        <div class="product-bottom">
+          <strong id="price-pistachio">۳۹۰,۰۰۰ تومان</strong>
+          <button class="add-cart magnetic"
+            onclick="addToCart('کوکی پسته‌ای','Pistachio Cookie',getPrice('pistachio'),'🍪')"
+            data-fa="🛒 افزودن"
+            data-en="🛒 Add">
+            🛒 افزودن
+          </button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="features" id="about">
+
+  <div class="section-title reveal">
+    <span data-fa="چرا وانیلیا؟" data-en="WHY VANILIA?">چرا وانیلیا؟</span>
+    <h2 data-fa="کوکی با عشق" data-en="Cookies Made With Love">کوکی با عشق</h2>
+  </div>
+
+  <div class="feature-grid">
+
+    <div class="feature reveal">
+      <span class="feature-icon">🍪</span>
+      <h3 data-fa="دست‌ساز" data-en="Handmade">دست‌ساز</h3>
+      <p data-fa="هر کوکی با دقت و عشق آماده می‌شود."
+         data-en="Every cookie is carefully handmade with love.">
+        هر کوکی با دقت و عشق آماده می‌شود.
+      </p>
+    </div>
+
+    <div class="feature reveal">
+      <span class="feature-icon">🌱</span>
+      <h3 data-fa="مواد اولیه ممتاز" data-en="Premium Ingredients">مواد اولیه ممتاز</h3>
+      <p data-fa="استفاده از بهترین و تازه‌ترین مواد اولیه."
+         data-en="Only premium and fresh ingredients.">
+        استفاده از بهترین و تازه‌ترین مواد اولیه.
+      </p>
+    </div>
+
+    <div class="feature reveal">
+      <span class="feature-icon">🚚</span>
+      <h3 data-fa="ارسال تازه" data-en="Fresh Delivery">ارسال تازه</h3>
+      <p data-fa="کوکی‌ها تازه و سریع به دست شما می‌رسند."
+         data-en="Your cookies arrive fresh and fast.">
+        کوکی‌ها تازه و سریع به دست شما می‌رسند.
+      </p>
+    </div>
+
+    <div class="feature reveal">
+      <span class="feature-icon">💛</span>
+      <h3 data-fa="برای شما" data-en="Made For You">برای شما</h3>
+      <p data-fa="برای لحظه‌های شیرین و خاص شما."
+         data-en="Made for your sweet and special moments.">
+        برای لحظه‌های شیرین و خاص شما.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta reveal">
+  <h2 data-fa="بیا لحظه‌ات را شیرین کنیم 🍪"
+      data-en="Let's Make Your Moment Sweeter 🍪">
+    بیا لحظه‌ات را شیرین کنیم 🍪
+  </h2>
+
+  <p data-fa="کوکی مورد علاقه‌ات را انتخاب کن و همین حالا سفارش بده."
+     data-en="Choose your favorite cookie and order now.">
+    کوکی مورد علاقه‌ات را انتخاب کن و همین حالا سفارش بده.
+  </p>
+
+  <button class="magnetic" onclick="scrollToProducts()"
+    data-fa="مشاهده محصولات ←"
+    data-en="View Products →">
+    مشاهده محصولات ←
+  </button>
+</section>
+
+<footer id="contact">
+  <p data-fa="© ۲۰۲۶ وانیلیا کوکی — تمامی حقوق محفوظ است."
+     data-en="© 2026 Vanilia Cookie — All Rights Reserved.">
+    © ۲۰۲۶ وانیلیا کوکی — تمامی حقوق محفوظ است.
+  </p>
+</footer>
+
+<a href="https://ble.ir/vanilia_cake"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="support-bar magnetic">
+  <span class="support-icon">💬</span>
+  <span class="support-text" data-fa="پشتیبانی" data-en="Support">پشتیبانی</span>
+  <span class="support-arrow">←</span>
+</a>
+
+<a href="https://ble.ir/vanilia_cake"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="bale-channel-bar magnetic">
+  <span class="bale-icon">✈</span>
+  <span class="bale-text" data-fa="کانال ما در بله" data-en="Our Channel on Bale">کانال ما در بله</span>
+  <span class="bale-arrow">←</span>
+</a>
+
+<!-- CART -->
+
+<div class="cart-overlay" id="cartOverlay">
+  <div class="cart-panel">
+
+    <div class="cart-header">
+      <h2 data-fa="🛒 سبد خرید" data-en="🛒 Shopping Cart">🛒 سبد خرید</h2>
+      <button class="close-cart magnetic" onclick="closeCart()">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart">سبد خرید شما خالی است 🍪</div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span data-fa="مجموع:" data-en="Total:">مجموع:</span>
+        <strong id="cartTotal">۰ تومان</strong>
+      </div>
+
+      <button class="checkout-btn magnetic"
+        onclick="checkout()"
+        data-fa="ادامه و ثبت سفارش"
+        data-en="Continue to Checkout">
+        ادامه و ثبت سفارش
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- SEARCH -->
+
+<div class="search-box" id="searchBox">
+  <div class="search-content">
+
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="جستجوی کوکی..."
+      oninput="searchProducts()">
+
+    <button class="search-close magnetic"
+      onclick="closeSearch()"
+      data-fa="بستن"
+      data-en="Close">
+      بستن
+    </button>
+
+  </div>
+</div>
+
+<!-- ADMIN -->
+
+<button class="admin-open-btn magnetic"
+  onclick="openAdminLogin()"
+  title="مدیریت">
+  ⚙
+</button>
+
+<div class="admin-login-overlay" id="adminLoginOverlay">
+  <div class="admin-login">
+
+    <div class="admin-login-icon">🔐</div>
+
+    <h2>پنل مدیریت</h2>
+    <p>مدیریت قیمت‌ها و تنظیمات سایت</p>
+
+    <input
+      type="password"
+      id="adminPassword"
+      class="admin-input"
+      placeholder="رمز ورود"
+      autocomplete="off"
+      onkeydown="if(event.key==='Enter')loginAdmin()">
+
+    <button class="admin-login-btn magnetic" onclick="loginAdmin()">
+      ورود به مدیریت
+    </button>
+
+    <button class="admin-cancel magnetic" onclick="closeAdminLogin()">
+      انصراف
+    </button>
+
+  </div>
+</div>
+
+<div class="admin-panel-overlay" id="adminPanelOverlay">
+
+  <div class="admin-panel">
+
+    <div class="admin-head">
+      <div class="admin-title">
+        <div class="admin-title-icon">⚙️</div>
+        <div>
+          <h2>مدیریت وانیلیا</h2>
+          <p>تغییر قیمت‌ها و تنظیمات فروشگاه</p>
+        </div>
+      </div>
+
+      <button class="admin-close magnetic" onclick="closeAdminPanel()">×</button>
+    </div>
+
+    <div class="admin-section">
+
+      <h3>💰 مدیریت قیمت کوکی‌ها</h3>
+
+      <div class="admin-products">
+
+        <div class="admin-product">
+          <div class="admin-product-top">
+            <div class="admin-product-icon">🍪</div>
+            <div>
+              <div class="admin-product-name">کوکی وانیلی</div>
+              <div class="admin-product-price" id="admin-current-vanilla">قیمت فعلی: ۲۹۰,۰۰۰ تومان</div>
+            </div>
+          </div>
+
+          <div class="price-input-wrap">
+            <input type="number" class="admin-input admin-price" id="admin-price-vanilla" placeholder="قیمت جدید">
+            <span>تومان</span>
+          </div>
+        </div>
+
+        <div class="admin-product">
+          <div class="admin-product-top">
+            <div class="admin-product-icon">🍪</div>
+            <div>
+              <div class="admin-product-name">کوکی شکلاتی</div>
+              <div class="admin-product-price" id="admin-current-chocolate">قیمت فعلی: ۳۲۰,۰۰۰ تومان</div>
+            </div>
+          </div>
+
+          <div class="price-input-wrap">
+            <input type="number" class="admin-input admin-price" id="admin-price-chocolate" placeholder="قیمت جدید">
+            <span>تومان</span>
+          </div>
+        </div>
+
+        <div class="admin-product">
+          <div class="admin-product-top">
+            <div class="admin-product-icon">🍪</div>
+            <div>
+              <div class="admin-product-name">کوکی کاراملی</div>
+              <div class="admin-product-price" id="admin-current-caramel">قیمت فعلی: ۳۵۰,۰۰۰ تومان</div>
+            </div>
+          </div>
+
+          <div class="price-input-wrap">
+            <input type="number" class="admin-input admin-price" id="admin-price-caramel" placeholder="قیمت جدید">
+            <span>تومان</span>
+          </div>
+        </div>
+
+        <div class="admin-product">
+          <div class="admin-product-top">
+            <div class="admin-product-icon">🍪</div>
+            <div>
+              <div class="admin-product-name">کوکی پسته‌ای</div>
+              <div class="admin-product-price" id="admin-current-pistachio">قیمت فعلی: ۳۹۰,۰۰۰ تومان</div>
+            </div>
+          </div>
+
+          <div class="price-input-wrap">
+            <input type="number" class="admin-input admin-price" id="admin-price-pistachio" placeholder="قیمت جدید">
+            <span>تومان</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="admin-section">
+
+      <h3>📢 تنظیمات گاورمنت</h3>
+
+      <div class="admin-settings-grid">
+
+        <div>
+          <label class="admin-label">متن گاورمنت</label>
+          <input type="text" id="governmentText" class="admin-input" placeholder="متن مورد نظر را بنویسید">
+        </div>
+
+        <div>
+          <label class="admin-label">لینک گاورمنت</label>
+          <input type="text" id="governmentLink" class="admin-input" placeholder="https://...">
+        </div>
+
+      </div>
+
+      <div class="admin-switch-row">
+        <div>
+          <strong style="font-size:12px">فعال کردن گاورمنت</strong>
+          <div style="font-size:9px;color:#686057;margin-top:5px">
+            نمایش پیام در سایت
+          </div>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="governmentEnabled">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div id="governmentPreview" class="government-box">
+        <strong>📢 پیش‌نمایش</strong>
+        <span id="governmentPreviewText"></span>
+      </div>
+
+    </div>
+
+    <div class="admin-section">
+
+      <h3>💾 ذخیره تنظیمات</h3>
+
+      <p class="admin-hint">
+        قیمت‌های جدید و تنظیمات در همین مرورگر ذخیره می‌شوند.
+      </p>
+
+      <div class="admin-actions">
+
+        <button class="admin-save-btn magnetic" onclick="saveAdminSettings()">
+          ✓ ذخیره تغییرات
+        </button>
+
+        <button class="admin-reset-btn magnetic" onclick="resetAdminSettings()">
+          ↺ بازگردانی قیمت‌ها
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CHECKOUT_URL="https://ble.ir/vanilia_cake";
+const ADMIN_PASSWORD="1388";
+
+let currentLanguage=localStorage.getItem("vanilia-language")||"fa";
+let cart=JSON.parse(localStorage.getItem("vanilia-cart"))||[];
+
+const defaultPrices={
+  vanilla:290000,
+  chocolate:320000,
+  caramel:350000,
+  pistachio:390000
+};
+
+let prices=JSON.parse(localStorage.getItem("vanilia-prices"))||defaultPrices;
+
+let government=JSON.parse(localStorage.getItem("vanilia-government"))||{
+  enabled:false,
+  text:"",
+  link:""
+};
+
+/* LOADER */
+
+window.addEventListener("load",()=>{
+  setTimeout(()=>{
+    document.getElementById("loader").classList.add("done");
+  },1100);
+});
+
+/* CURSOR */
+
+const cursorDot=document.getElementById("cursorDot");
+const cursorRing=document.getElementById("cursorRing");
+const mouseLight=document.getElementById("mouseLight");
+
+let mouseX=window.innerWidth/2;
+let mouseY=window.innerHeight/2;
+let ringX=mouseX;
+let ringY=mouseY;
+
+document.addEventListener("mousemove",e=>{
+  mouseX=e.clientX;
+  mouseY=e.clientY;
+
+  cursorDot.style.left=mouseX+"px";
+  cursorDot.style.top=mouseY+"px";
+
+  mouseLight.style.left=mouseX+"px";
+  mouseLight.style.top=mouseY+"px";
+});
+
+function animateCursor(){
+  ringX+=(mouseX-ringX)*.16;
+  ringY+=(mouseY-ringY)*.16;
+
+  cursorRing.style.left=ringX+"px";
+  cursorRing.style.top=ringY+"px";
+
+  requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+function bindCursorHover(){
+  document.querySelectorAll("a,button,input,.product-card,.feature").forEach(el=>{
+    el.addEventListener("mouseenter",()=>cursorRing.classList.add("hover"));
+    el.addEventListener("mouseleave",()=>cursorRing.classList.remove("hover"));
+  });
+}
+
+bindCursorHover();
+
+/* MAGNETIC */
+
+document.addEventListener("mousemove",e=>{
+  document.querySelectorAll(".magnetic").forEach(el=>{
+    if(window.innerWidth<=600)return;
+
+    const r=el.getBoundingClientRect();
+    const x=e.clientX-(r.left+r.width/2);
+    const y=e.clientY-(r.top+r.height/2);
+    const distance=Math.sqrt(x*x+y*y);
+
+    if(distance<90){
+      el.style.transform=`translate(${x*.12}px,${y*.12}px)`;
+    }else{
+      el.style.transform="";
+    }
+  });
+});
+
+document.addEventListener("mouseleave",()=>{
+  document.querySelectorAll(".magnetic").forEach(el=>el.style.transform="");
+});
+
+/* HERO PARALLAX */
+
+const heroArt=document.getElementById("heroArt");
+const cookieStack=document.getElementById("cookieStack");
+
+document.addEventListener("mousemove",e=>{
+  if(window.innerWidth<=700)return;
+
+  const x=(e.clientX/window.innerWidth-.5);
+  const y=(e.clientY/window.innerHeight-.5);
+
+  heroArt.style.transform=
+    `rotateY(${x*5}deg) rotateX(${-y*5}deg)`;
+
+  cookieStack.style.transform=
+    `translate(${x*12}px,${y*12}px) rotate(${x*5}deg)`;
+});
+
+/* SCROLL REVEAL */
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+    }
+  });
+},{
+  threshold:.12
+});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+/* PRODUCT 3D */
+
+document.querySelectorAll(".product-card").forEach(card=>{
+  card.addEventListener("mousemove",e=>{
+    if(window.innerWidth<=700)return;
+
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+
+    card.style.transform=
+      `perspective(900px) rotateX(${y*-5}deg) rotateY(${x*5}deg) translateY(-10px)`;
+  });
+
+  card.addEventListener("mouseleave",()=>{
+    card.style.transform="";
+  });
+});
+
+/* LANGUAGE */
+
+function changeLanguage(language){
+
+  currentLanguage=language;
+
+  document.documentElement.lang=language;
+  document.documentElement.dir=language==="fa"?"rtl":"ltr";
+
+  document.querySelectorAll("[data-fa][data-en]").forEach(element=>{
+    element.textContent=element.getAttribute("data-"+language);
+  });
+
+  document.getElementById("faBtn").classList.toggle("active",language==="fa");
+  document.getElementById("enBtn").classList.toggle("active",language==="en");
+
+  document.getElementById("searchInput").placeholder=
+    language==="fa"?"جستجوی کوکی...":"Search cookies...";
+
+  localStorage.setItem("vanilia-language",language);
+
+  renderPrices();
+  renderCart();
+}
+
+/* MENU */
+
+function toggleMenu(){
+  document.getElementById("nav").classList.toggle("active");
+}
+
+function scrollToProducts(){
+  document.getElementById("cookies").scrollIntoView({behavior:"smooth"});
+}
+
+/* PRICE */
+
+function getPrice(product){
+  return Number(prices[product]||defaultPrices[product]);
+}
+
+function formatNumber(number){
+  return new Intl.NumberFormat(
+    currentLanguage==="fa"?"fa-IR":"en-US"
+  ).format(number);
+}
+
+function renderPrices(){
+
+  const items=[
+    ["vanilla","price-vanilla","admin-current-vanilla"],
+    ["chocolate","price-chocolate","admin-current-chocolate"],
+    ["caramel","price-caramel","admin-current-caramel"],
+    ["pistachio","price-pistachio","admin-current-pistachio"]
+  ];
+
+  items.forEach(item=>{
+    const key=item[0];
+    const price=getPrice(key);
+
+    const priceElement=document.getElementById(item[1]);
+
+    if(priceElement){
+      priceElement.textContent=
+        formatNumber(price)+
+        (currentLanguage==="fa"?" تومان":" Toman");
+    }
+
+    const adminElement=document.getElementById(item[2]);
+
+    if(adminElement){
+      adminElement.textContent=
+        "قیمت فعلی: "+
+        new Intl.NumberFormat("fa-IR").format(price)+
+        " تومان";
+    }
+  });
+}
+
+/* CART */
+
+function addToCart(faName,enName,price,icon){
+
+  const existing=cart.find(item=>item.enName===enName);
+
+  if(existing){
+    existing.quantity++;
+  }else{
+    cart.push({
+      faName,
+      enName,
+      price:Number(price),
+      icon,
+      quantity:1
+    });
+  }
+
+  saveCart();
+  renderCart();
+  openCart();
+
+  showToast(
+    currentLanguage==="fa"
+      ?"کوکی به سبد خرید اضافه شد ✓"
+      :"Cookie added to cart ✓"
+  );
+}
+
+function removeFromCart(index){
+  cart.splice(index,1);
+  saveCart();
+  renderCart();
+}
+
+function increaseQuantity(index){
+  cart[index].quantity++;
+  saveCart();
+  renderCart();
+}
+
+function decreaseQuantity(index){
+
+  if(cart[index].quantity>1){
+    cart[index].quantity--;
+  }else{
+    cart.splice(index,1);
+  }
+
+  saveCart();
+  renderCart();
+}
+
+function saveCart(){
+  localStorage.setItem("vanilia-cart",JSON.stringify(cart));
+}
+
+function renderCart(){
+
+  const container=document.getElementById("cartItems");
+  const count=document.getElementById("cartCount");
+  const totalElement=document.getElementById("cartTotal");
+
+  let totalQuantity=0;
+  let totalPrice=0;
+
+  cart.forEach(item=>{
+    totalQuantity+=item.quantity;
+    totalPrice+=item.price*item.quantity;
+  });
+
+  count.textContent=totalQuantity;
+
+  if(cart.length===0){
+
+    container.innerHTML=`
+      <div class="empty-cart">
+        ${currentLanguage==="fa"
+          ?"سبد خرید شما خالی است 🍪"
+          :"Your cart is empty 🍪"}
+      </div>
+    `;
+
+    totalElement.textContent=
+      currentLanguage==="fa"
+        ?"۰ تومان"
+        :"0 Toman";
+
+    return;
+  }
+
+  container.innerHTML="";
+
+  cart.forEach((item,index)=>{
+
+    const name=currentLanguage==="fa"
+      ?item.faName
+      :item.enName;
+
+    container.innerHTML+=`
+      <div class="cart-item">
+
+        <div class="cart-item-icon">${item.icon}</div>
+
+        <div class="cart-item-info">
+          <h4>${name}</h4>
+          <span>${formatPrice(item.price*item.quantity)}</span>
+
+          <div style="
+            display:flex;
+            align-items:center;
+            gap:7px;
+            margin-top:8px">
+
+            <button onclick="decreaseQuantity(${index})"
+              style="
+                width:25px;
+                height:25px;
+                border:0;
+                border-radius:6px;
+                cursor:none;
+                background:#19140e;
+                color:white">−</button>
+
+            <b>${item.quantity}</b>
+
+            <button onclick="increaseQuantity(${index})"
+              style="
+                width:25px;
+                height:25px;
+                border:0;
+                border-radius:6px;
+                cursor:none;
+                background:#a17b3d;
+                color:#080706">+</button>
+
+          </div>
+        </div>
+
+        <button class="remove-item"
+          onclick="removeFromCart(${index})">×</button>
+
+      </div>
+    `;
+  });
+
+  totalElement.textContent=formatPrice(totalPrice);
+}
+
+function formatPrice(price){
+
+  if(currentLanguage==="fa"){
+    return new Intl.NumberFormat("fa-IR").format(price)+" تومان";
+  }
+
+  return new Intl.NumberFormat("en-US").format(price)+" Toman";
+}
+
+function openCart(){
+  document.getElementById("cartOverlay").classList.add("active");
+  renderCart();
+}
+
+function closeCart(){
+  document.getElementById("cartOverlay").classList.remove("active");
+}
+
+document.getElementById("cartOverlay").addEventListener("click",function(e){
+  if(e.target===this)closeCart();
+});
+
+function checkout(){
+
+  if(cart.length===0){
+    showToast(
+      currentLanguage==="fa"
+        ?"سبد خرید خالی است!"
+        :"Your cart is empty!"
+    );
+    return;
+  }
+
+  window.open(CHECKOUT_URL,"_blank");
+}
+
+/* SEARCH */
+
+function openSearch(){
+
+  document.getElementById("searchBox").classList.add("active");
+
+  setTimeout(()=>{
+    document.getElementById("searchInput").focus();
+  },200);
+}
+
+function closeSearch(){
+
+  document.getElementById("searchBox").classList.remove("active");
+
+  document.getElementById("searchInput").value="";
+
+  document.querySelectorAll(".product-card").forEach(card=>{
+    card.style.display="";
+  });
+}
+
+function searchProducts(){
+
+  const value=document.getElementById("searchInput").value
+    .toLowerCase()
+    .trim();
+
+  document.querySelectorAll(".product-card").forEach(card=>{
+    card.style.display=
+      card.innerText.toLowerCase().includes(value)
+        ?""
+        :"none";
+  });
+}
+
+/* TOAST */
+
+let toastTimer;
+
+function showToast(message){
+
+  const toast=document.getElementById("toast");
+
+  toast.textContent=message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer=setTimeout(()=>{
+    toast.classList.remove("show");
+  },3000);
+}
+
+/* ADMIN */
+
+function openAdminLogin(){
+
+  document.getElementById("adminLoginOverlay")
+    .classList.add("active");
+
+  setTimeout(()=>{
+    document.getElementById("adminPassword").focus();
+  },200);
+}
+
+function closeAdminLogin(){
+
+  document.getElementById("adminLoginOverlay")
+    .classList.remove("active");
+
+  document.getElementById("adminPassword").value="";
+}
+
+function loginAdmin(){
+
+  const password=document.getElementById("adminPassword").value;
+
+  if(password===ADMIN_PASSWORD){
+
+    closeAdminLogin();
+    openAdminPanel();
+
+    showToast("ورود به پنل مدیریت موفق بود ✓");
+
+  }else{
+
+    showToast("رمز ورود اشتباه است ✕");
+
+    document.getElementById("adminPassword").value="";
+  }
+}
+
+function openAdminPanel(){
+
+  document.getElementById("adminPanelOverlay")
+    .classList.add("active");
+
+  loadAdminValues();
+}
+
+function closeAdminPanel(){
+  document.getElementById("adminPanelOverlay")
+    .classList.remove("active");
+}
+
+function loadAdminValues(){
+
+  document.getElementById("admin-price-vanilla").value=getPrice("vanilla");
+  document.getElementById("admin-price-chocolate").value=getPrice("chocolate");
+  document.getElementById("admin-price-caramel").value=getPrice("caramel");
+  document.getElementById("admin-price-pistachio").value=getPrice("pistachio");
+
+  document.getElementById("governmentText").value=government.text||"";
+  document.getElementById("governmentLink").value=government.link||"";
+  document.getElementById("governmentEnabled").checked=!!government.enabled;
+
+  updateGovernmentPreview();
+}
+
+function saveAdminSettings(){
+
+  prices={
+    vanilla:Number(document.getElementById("admin-price-vanilla").value)||defaultPrices.vanilla,
+    chocolate:Number(document.getElementById("admin-price-chocolate").value)||defaultPrices.chocolate,
+    caramel:Number(document.getElementById("admin-price-caramel").value)||defaultPrices.caramel,
+    pistachio:Number(document.getElementById("admin-price-pistachio").value)||defaultPrices.pistachio
+  };
+
+  government={
+    enabled:document.getElementById("governmentEnabled").checked,
+    text:document.getElementById("governmentText").value.trim(),
+    link:document.getElementById("governmentLink").value.trim()
+  };
+
+  localStorage.setItem("vanilia-prices",JSON.stringify(prices));
+  localStorage.setItem("vanilia-government",JSON.stringify(government));
+
+  renderPrices();
+  renderGovernment();
+
+  showToast("تغییرات با موفقیت ذخیره شد ✓");
+}
+
+function resetAdminSettings(){
+
+  if(!confirm("قیمت‌ها به حالت اولیه برگردند؟"))return;
+
+  prices={...defaultPrices};
+
+  localStorage.setItem("vanilia-prices",JSON.stringify(prices));
+
+  loadAdminValues();
+  renderPrices();
+
+  showToast("قیمت‌ها به حالت اولیه برگشتند ✓");
+}
+
+function updateGovernmentPreview(){
+
+  const text=document.getElementById("governmentText").value.trim();
+  const enabled=document.getElementById("governmentEnabled").checked;
+
+  const box=document.getElementById("governmentPreview");
+  const preview=document.getElementById("governmentPreviewText");
+
+  if(enabled&&text){
+    box.classList.add("active");
+    preview.textContent=text;
+  }else{
+    box.classList.remove("active");
+    preview.textContent="";
+  }
+}
+
+function renderGovernment(){
+
+  const old=document.getElementById("governmentBanner");
+
+  if(old)old.remove();
+
+  if(!government.enabled||!government.text)return;
+
+  const banner=document.createElement("a");
+
+  banner.id="governmentBanner";
+  banner.className="bale-channel-bar magnetic";
+  banner.style.bottom="60px";
+
+  banner.href=government.link||"#";
+
+  if(government.link){
+    banner.target="_blank";
+    banner.rel="noopener noreferrer";
+  }
+
+  banner.innerHTML=`
+    <span class="bale-icon">📢</span>
+    <span class="bale-text">${escapeHTML(government.text)}</span>
+    <span class="bale-arrow">←</span>
+  `;
+
+  document.body.appendChild(banner);
+
+  bindCursorHover();
+}
+
+function escapeHTML(text){
+
+  const div=document.createElement("div");
+  div.textContent=text;
+  return div.innerHTML;
+}
+
+document.getElementById("governmentText")
+  .addEventListener("input",updateGovernmentPreview);
+
+document.getElementById("governmentEnabled")
+  .addEventListener("change",updateGovernmentPreview);
+
+/* KEYBOARD */
+
+document.addEventListener("keydown",e=>{
+
+  if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="a"){
+    e.preventDefault();
+    openAdminLogin();
+  }
+
+  if(e.key==="Escape"){
+    closeAdminLogin();
+    closeAdminPanel();
+    closeSearch();
+    closeCart();
+  }
+});
+
+/* INIT */
+
+changeLanguage(currentLanguage);
+renderPrices();
+renderCart();
+renderGovernment();
+</script>
+
+</body>
+</html>
+```
